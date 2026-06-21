@@ -1,0 +1,11 @@
+venv/
+.env/
+env/
+
+# Environment Variables
+.env
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
