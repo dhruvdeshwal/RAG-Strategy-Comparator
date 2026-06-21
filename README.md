@@ -20,6 +20,10 @@ Evaluated on a questions test set against uploaded reference documents, with man
 - **Cross-Encoder Reranking** achieved the best ranking quality (MRR@5 = 0.93, nDCG@5 = 0.95) at a ~145 ms latency premium over Hybrid — the smallest accuracy step (+3 pts) for the largest latency cost in the pipeline.
 - **Hybrid retrieval offers the best quality/latency balance** of the four strategies, making it the most defensible default for latency-sensitive interactive RAG.
 
+- <img width="1887" height="801" alt="image" src="https://github.com/user-attachments/assets/a8153066-2fab-4840-a2d3-82e66a4c5511" />
+<img width="1876" height="648" alt="image" src="https://github.com/user-attachments/assets/060f8142-5cc9-41d5-b8b2-e00306e4bc0f" />
+
+
 ### Why this matters
 
 This mirrors a trade-off every production RAG system has to make. BM25 is cheap and exact but blind to paraphrasing and synonyms. Dense retrieval fixes that but can miss exact terms (IDs, names, numbers) that BM25 catches natively. RRF Hybrid combines both signals and — on this benchmark — captured nearly all of the reranker's accuracy gain at a fraction of its latency cost. Cross-Encoder Reranking is the strongest of the four, but the marginal gain over Hybrid here (+0.04 Recall@5, +145ms) suggests it's best reserved for use cases where answer quality dominates over response time (e.g. legal/medical document QA), not for latency-sensitive chat interfaces.
